@@ -12,27 +12,27 @@
 * 删除：将散列函数计算的散列地址中元素的值置为NIL
 * 插入：将散列地址中元素的值置为要插入的值
 * 插入，删除——>**动态集合**
-  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b112092e85f56b0c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b1cd1661810a61a1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ### Direct-access table
 * U：关键字全域
 * K：实际关键字
 * 假设没有两个元素具有相同的关键字
 * **关键字**即是数组下标（计数排序）
 * 问题：关键字的范围很大，而实际存储的值很少，浪费很多空间
-  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d8972df2a6ce3875.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-66e95b585a961cab.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Hash functions
 * 使用散列函数h将关键字k映射到h(k)，即槽(slot)的位置
 * h将关键字的全域U映射到散列表T[0..m-1]的槽位上：h:U->{0,1,...,m-1}，这里散列表的大小m一般比|U|小得多
 * 具有关键字k的元素被散列到槽h(k)上，h(k)是关键字k的散列值
 * 散列函数缩小了数组下标的范围，减小了数组的大小。|U|->m
-  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-7e792707bd6672de.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-a9f25d4960e556da.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ## 好的散列函数的特点
-1. （近似地）满足**简单均匀散列**假设：每个关键字都被等可能地散列到m个槽位中的任何一个，并与其它关键字已散列到哪个槽位无关
-    * 一般无法检查这一条件是否成立
-    * 无法知道关键字散列所满足的概率分布
-    * 各关键字可能并不完全独立
-2. 相近符号散列到相同槽的概率最小化
-3. 键本身的一些**分布特性**不能影响均匀性
+* （近似地）满足**简单均匀散列**假设：每个关键字都被等可能地散列到m个槽位中的任何一个，并与其它关键字已散列到哪个槽位无关
+  1. 一般无法检查这一条件是否成立
+  2. 无法知道关键字散列所满足的概率分布
+  3. 各关键字可能并不完全独立
+* 相近符号散列到相同槽的概率最小化
+* 键本身的一些**分布特性**不能影响均匀性
 ## Division method
 ## Multiplication method
 ## Universal hashing（全域散列法）
