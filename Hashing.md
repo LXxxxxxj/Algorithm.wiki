@@ -1,8 +1,35 @@
 # Introduction
-* 实现**字典操作**的一种有效的数据结构，基本的字典操作平均只需要O(1)时间（理想）。
-* 比如用于程序语言编译的**编译器**维护了一个符号表，其中元素的关键字为任意字符串，它与程序中的标识符相对应。
-* 普通数组（直接寻址）+链表（插入/删除）。
-* 使用一个长度与实际存储的关键字数目成比例的数组来存储
-* 根据关键字计算出数组下标（**散列函数**）
-* **冲突**：多个关键字映射到数组的同一个下标（**链接法，开放寻址法**）
-# 
+## Definition
+* 根据**关键码值**(Key value)而直接进行访问的数据结构。也就是说，它通过把关键码值**映射**到表中一个位置来访问记录，以加快查找的速度。这个映射函数叫做**散列函数**，存放记录的数组叫做**散列表**。
+* 记录的存储位置=f(关键字)
+* 采用散列技术将记录存储在一块**连续的存储空间**中，这块连续存储空间称为散列表或哈希表（Hash table）
+* 实现**字典操作**的一种有效的数据结构，基本的字典操作平均只需要O(1)时间（理想）
+* 数组的特点是：寻址容易，插入和删除困难；<br>链表的特点是：寻址困难，插入和删除容易。<br>散列表=数组+链表
+* 问题：**冲突**，多个关键字映射到数组的同一个下标（**链接法，开放寻址法**）
+* 应用：Hash主要用于**信息安全领域**中加密算法，它把一些不同长度的信息转化成杂乱的128位的编码,这些编码值叫做Hash值. 也可以说，Hash就是找到一种数据内容和数据存放地址之间的映射关系。
+### Symbol-table problem
+* 查找：通过散列函数计算记录的散列地址，并按此散列地址访问该记录
+* 删除：将散列函数计算的散列地址中元素的值置为NIL
+* 插入：将散列地址中元素的值置为要插入的值
+* 插入，删除——>**动态集合**
+  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b112092e85f56b0c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+### Direct-access table
+* U：关键字全域
+* K：实际关键字
+* 假设没有两个元素具有相同的关键字
+* **关键字**即是数组下标（计数排序）
+* 问题：关键字的范围很大，而实际存储的值很少，浪费很多空间
+  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d8972df2a6ce3875.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+# Hash functions
+* 使用散列函数h将关键字k映射到h(k)，即槽(slot)的位置
+* h将关键字的全域U映射到散列表T[0..m-1]的槽位上：h:U->{0,1,...,m-1}，这里散列表的大小m一般比|U|小得多
+* 具有关键字k的元素被散列到槽h(k)上，h(k)是关键字k的散列值
+* 散列函数缩小了数组下标的范围，减小了数组的大小。|U|->m
+  <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-7e792707bd6672de.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+## Division method
+## Multiplication method
+## Universal hashing（全域散列法）
+# Resolving collisions
+## chaining（链接法）
+## open addressing（开放寻址法）
+# Perfect hashing（完全散列） 
