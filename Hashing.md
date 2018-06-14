@@ -26,6 +26,13 @@
 * 具有关键字k的元素被散列到槽h(k)上，h(k)是关键字k的散列值
 * 散列函数缩小了数组下标的范围，减小了数组的大小。|U|->m
   <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-7e792707bd6672de.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+## 好的散列函数的特点
+1. （近似地）满足**简单均匀散列**假设：每个关键字都被等可能地散列到m个槽位中的任何一个，并与其它关键字已散列到哪个槽位无关
+    * 一般无法检查这一条件是否成立
+    * 无法知道关键字散列所满足的概率分布
+    * 各关键字可能并不完全独立
+2. 相近符号散列到相同槽的概率最小化
+3. 键本身的一些**分布特性**不能影响均匀性
 ## Division method
 ## Multiplication method
 ## Universal hashing（全域散列法）
