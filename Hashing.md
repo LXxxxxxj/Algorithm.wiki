@@ -55,6 +55,27 @@
 
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-99e0a6012bc5690c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ## Universal hashing（全域散列法）
+### A weakness of hashing
+* **缺点**：对于任何一种hash方程，总是能找到一组keys，使得这n个keys全部被散列到同一个槽中。
+* **Solution**：**随机**选择散列函数，使之独立于要存储的关键字——**平均情况**性能较好。
+* 全域散列——一系列散列函数的集合
+### Universal hashing
+* 定义：U：关键字全域，H：hash function的有限集合，目标：将U映射到{0，1，2，3，，，m-1}
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-a9f0afdf34d6ee49.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+### Universality is good
+* 定理：n个任意的关键字被hash到m个槽中
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-99967ca17bd039e3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 证明
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-4c21b9e1f721ce9a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d8b33f279f05d5ef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+### Constructing a set of universal hash functions
+* m素数
+* 将关键字k表示成一个r+1位的**m进制**数
+![image.png](https://upload-images.jianshu.io/upload_images/10860788-992b55348ec30df3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Randomized strategy
+
+* Universality of dot-product hash functions
+
 # Resolving collisions
 ## chaining（链接法）
 ## open addressing（开放寻址法）
