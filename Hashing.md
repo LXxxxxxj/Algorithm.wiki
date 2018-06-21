@@ -52,7 +52,6 @@
 
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-307e5782e875a071.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * **Example**
-
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-99e0a6012bc5690c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ## Universal hashing（全域散列法）
 ### A weakness of hashing
@@ -71,11 +70,12 @@
 ### Constructing a set of universal hash functions
 * m素数
 * 将关键字k表示成一个r+1位的**m进制**数
-![image.png](https://upload-images.jianshu.io/upload_images/10860788-992b55348ec30df3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-992b55348ec30df3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * Randomized strategy
-
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-27d5d70103828f16.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * Universality of dot-product hash functions
-
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-8535ec9c02337642.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-85e6c306129779f5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Resolving collisions
 ## chaining（链接法）
 ## open addressing（开放寻址法）
