@@ -52,6 +52,7 @@
 
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-307e5782e875a071.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 * **Example**
+
 ![image.png](https://upload-images.jianshu.io/upload_images/10860788-99e0a6012bc5690c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ## Universal hashing（全域散列法）
 ### A weakness of hashing
@@ -76,7 +77,47 @@
 * Universality of dot-product hash functions
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-8535ec9c02337642.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 <br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-85e6c306129779f5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Fact from number theory
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-997ba75e88efb49e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Back to the proof
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-f59ff0284ac99742.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-d86b086ca2b116c8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 # Resolving collisions
 ## chaining（链接法）
+* 把散列到同一个槽中的元素都放在一个链表中，槽i中有一个指针，它指向存储所有散列到i的元素的链表的表头
+* 最坏情况：所有的键被散列到同一个槽
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-09ed1ad9cb692696.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 平均情况：
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-80c50317ee3c24db.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Search cost:
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b362511ebaa7b7bf.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ## open addressing（开放寻址法）
-# Perfect hashing（完全散列） 
+* 所有的元素都存放在散列表里，每个表项或包含动态集合的一个元素，或包含NIL，**不需要额外的关联地址**
+* 散列表可能会被填满，以至于不能插入任何新的元素——load factor绝对不会超过1（n<m）
+* Idea
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-317bdd75fa96aadb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Example
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-b5111010742c6536.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Probing strategies
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-c846e0a797262178.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-5e101f747f4a0e8b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Analysis
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-a3415e9d6cc8982c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Proof
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-36a980259b180e03.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-5a11704314050790.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Implications
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-430bd93e4474827d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+# Perfect hashing（完全散列）
+* 关键字集合是**静态**的（没有删除，插入操作）
+* 表的大小与键数一致
+* 不出现一个槽里堆大量键的情况
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-1703f0879241365a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* 两级的散列方法，每级上都使用全域散列——第二级没有冲突
+* 如果有ni个项被散列到第一级的槽i中，然后第二级的槽的数量就是ni^2，即这ni个项就会分别被散列到ni^2个位置，level-2将会很sparse
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-65ba252b98bb063d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* level-2 analysis
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-fb05fc203b07f56c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-7ded7589bd439809.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+* Analysis of storage
+<br>![image.png](https://upload-images.jianshu.io/upload_images/10860788-6afb1f7391d3bf27.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
